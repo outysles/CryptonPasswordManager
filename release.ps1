@@ -15,6 +15,6 @@ git add -A
 git diff --cached --quiet
 if ($LASTEXITCODE) { git commit -q -m "$v - $Notes" }
 git push -q
-gh release create $v $exe.FullName dist\KULLANIM.md dist\SHA256SUMS.txt --title $v --notes $Notes
+gh release create $v "dist/$($exe.Name)" dist/KULLANIM.md dist/SHA256SUMS.txt --title $v --notes $Notes
 if ($LASTEXITCODE) { throw "Sürüm oluşturulamadı." }
 Write-Host "Yayımlandı: $v"
