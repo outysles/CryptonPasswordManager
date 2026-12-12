@@ -4,6 +4,8 @@ param([switch]$SkipTests)
 $ErrorActionPreference = 'Stop'
 $env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
 $env:DOTNET_NOLOGO = '1'
+$userDotnet = Join-Path $env:LOCALAPPDATA 'Microsoft\dotnet'
+if ((Test-Path $userDotnet) -and -not (Get-Command dotnet -ErrorAction SilentlyContinue)) { $env:PATH = "$userDotnet;$env:PATH" }
 Set-Location $PSScriptRoot
 
 if (-not $SkipTests) {
