@@ -3,9 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <DockPanel Margin="24">
         <StackPanel DockPanel.Dock="Top">
-            <DockPanel>
+            <DockPanel Margin="0,0,0,8">
                 <Button DockPanel.Dock="Right" Content="Yeniden değerlendir" Command="{Binding RefreshCommand}" VerticalAlignment="Top"/>
-                <TextBlock Style="{StaticResource H1}" Text="Şifre sağlığı"/>
             </DockPanel>
             <TextBlock Text="{Binding Summary}" Style="{StaticResource Hint}"/>
             <TextBlock Style="{StaticResource Hint}" Text="Zayıflık tahmini basit bir yerel değerlendirmedir (uzunluk, karakter çeşitliliği, yaygın parolalar listesi, tekrar eden/ardışık karakterler). Sızıntı veritabanlarına sorgu yapılmaz."/>

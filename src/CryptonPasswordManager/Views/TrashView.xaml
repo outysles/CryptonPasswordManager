@@ -1,14 +1,13 @@
-﻿<UserControl x:Class="Crypton.App.Views.TrashView"
+<UserControl x:Class="Crypton.App.Views.TrashView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <DockPanel Margin="24">
         <StackPanel DockPanel.Dock="Top">
-            <DockPanel>
+            <DockPanel Margin="0,0,0,8">
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
                     <Button Content="Yenile" Command="{Binding RefreshCommand}"/>
                     <Button Style="{StaticResource DangerButton}" Content="Çöp kutusunu boşalt…" Command="{Binding EmptyTrash}"/>
                 </StackPanel>
-                <TextBlock Style="{StaticResource H1}" Text="Çöp kutusu"/>
             </DockPanel>
             <TextBlock Style="{StaticResource Hint}" Text="Silinen kayıtlar ve klasörler 30 gün burada şifreli olarak tutulur, sonra otomatik olarak kalıcı silinir. Bir klasörü geri getirmek, onunla birlikte silinen alt klasörleri ve kayıtları da geri getirir. Üst klasörü hâlâ çöp kutusundaysa öğe en üst düzeye (Klasörsüz) gelir."/>
             <TextBlock Text="{Binding Status}" TextWrapping="Wrap" Margin="0,6,0,6">

@@ -3,7 +3,6 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <DockPanel Margin="24">
         <StackPanel DockPanel.Dock="Top" MaxWidth="900" HorizontalAlignment="Left">
-            <TextBlock Style="{StaticResource H1}" Text="Yedekleme ve geri yükleme"/>
             <TextBlock Style="{StaticResource Hint}" Text="Yedekler kasa dosyasının şifreli kopyalarıdır; açık metin içermez. Her yedek, alındığı andaki ana parolayla açılır."/>
             <TextBlock Style="{StaticResource Warn}" Text="Ana parolayı değiştirmek, daha önce alınmış yedekleri ve kopyalanmış kasa dosyalarını geçersiz kılmaz: onlar eski parolayla açılmaya devam eder. Eski parolanın ele geçtiğinden şüpheleniyorsanız eski yedekleri silin."/>
             <TextBlock Style="{StaticResource Hint}" Text="Otomatik yedekler kayıt sırasında (Ayarlar'daki aralıkla), içe aktarma, geri yükleme ve parola değişikliğinden önce alınır ve döndürülür. Disk arızasına karşı &quot;Farklı konuma kaydet&quot; ile başka bir diske/USB'ye de yedek alın."/>

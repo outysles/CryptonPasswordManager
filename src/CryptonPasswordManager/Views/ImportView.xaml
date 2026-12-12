@@ -5,7 +5,6 @@
              xmlns:imp="clr-namespace:Crypton.Core.Import;assembly=Crypton.Core">
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="24" MaxWidth="900" HorizontalAlignment="Left">
-            <TextBlock Style="{StaticResource H1}" Text="İçe aktarma sihirbazı"/>
             <Border Style="{StaticResource Panel}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource H2}" Margin="0" Text="Desteklenen biçimler"/>

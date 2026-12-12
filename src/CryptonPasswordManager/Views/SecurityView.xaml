@@ -1,11 +1,10 @@
-﻿<UserControl x:Class="Crypton.App.Views.SecurityView"
+<UserControl x:Class="Crypton.App.Views.SecurityView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <DockPanel Margin="24">
         <StackPanel DockPanel.Dock="Top" MaxWidth="1000" HorizontalAlignment="Left">
-            <DockPanel>
+            <DockPanel Margin="0,0,0,8">
                 <Button DockPanel.Dock="Right" Content="Yenile" Command="{Binding RefreshCommand}" VerticalAlignment="Top"/>
-                <TextBlock Style="{StaticResource H1}" Text="Güvenlik olayları"/>
             </DockPanel>
             <TextBlock Style="{StaticResource Hint}" Text="Yalnızca bu uygulamanın gerçekten gözlemleyebildiği olaylar listelenir: kasa açma denemeleri, kilitleme, bütünlük hataları, ana parola değişikliği, çöp kutusu işlemleri, içe aktarma/yedekleme/geri yükleme özetleri. Parola, anahtar veya kayıt içeriği kaydedilmez."/>
             <TextBlock Style="{StaticResource Warn}" Text="Sınırlar: Normal kullanıcı yetkisiyle çalışan bu uygulama, bilgisayardaki bellek okuma veya veri çekme girişimlerini güvenilir biçimde tespit edemez ve yerel yönetici yetkili zararlı yazılıma karşı koruma sağlamaz. Bu günlük dosyası yerel bir yönetici veya aynı Windows hesabındaki bir program tarafından değiştirilebilir/silinebilir."/>
