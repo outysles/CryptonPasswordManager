@@ -1,0 +1,49 @@
+﻿<Window x:Class="Crypton.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:Crypton.App.ViewModels"
+        xmlns:v="clr-namespace:Crypton.App.Views"
+        Title="CryptonPasswordManager"
+        Style="{StaticResource CryptonWindow}"
+        Icon="pack://application:,,,/Assets/app.ico"
+        Width="1180" Height="740" MinWidth="560" MinHeight="460"
+        WindowStartupLocation="CenterScreen">
+    <Window.InputBindings>
+        <KeyBinding Key="L" Modifiers="Control" Command="{Binding LockCommand}"/>
+    </Window.InputBindings>
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:SetupViewModel}"><v:SetupView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:UnlockViewModel}"><v:UnlockView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:WorkspaceViewModel}"><v:WorkspaceView/></DataTemplate>
+    </Window.Resources>
+    <DockPanel>
+        <!-- Üst çubuk: logo ve kasa durumu -->
+        <Border DockPanel.Dock="Top" Background="{StaticResource Bg1}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" Padding="14,8">
+            <DockPanel LastChildFill="False">
+                <Image Source="{StaticResource LogoImage}" Width="28" Height="28" DockPanel.Dock="Left"/>
+                <TextBlock Text="CRYPTON" FontWeight="Bold" FontSize="15" VerticalAlignment="Center" Margin="10,0,0,0" DockPanel.Dock="Left"/>
+                <TextBlock Text="PASSWORD MANAGER" Foreground="{StaticResource TextDim}" FontSize="11" VerticalAlignment="Center" Margin="8,2,0,0" DockPanel.Dock="Left"/>
+
+                <Button DockPanel.Dock="Right" Content="Kilitle  (Ctrl+L)" Command="{Binding LockCommand}"
+                        Visibility="{Binding App.IsUnlocked, Converter={StaticResource BoolToVis}}" Margin="10,0,0,0"/>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse Width="8" Height="8" Margin="0,0,6,0">
+                        <Ellipse.Style>
+                            <Style TargetType="Ellipse">
+                                <Setter Property="Fill" Value="{StaticResource TextDim}"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding App.IsUnlocked}" Value="True">
+                                        <Setter Property="Fill" Value="{StaticResource Accent}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Ellipse.Style>
+                    </Ellipse>
+                    <TextBlock Foreground="{StaticResource TextDim}" FontSize="12" VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis" MaxWidth="420"><TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Text" Value="Kasa kilitli"/><Style.Triggers><DataTrigger Binding="{Binding App.IsUnlocked}" Value="True"><Setter Property="Text" Value="Kasa açık"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <ContentControl Content="{Binding Current}" Focusable="False"/>
+    </DockPanel>
+</Window>

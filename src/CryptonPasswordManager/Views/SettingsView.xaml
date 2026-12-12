@@ -1,0 +1,97 @@
+﻿<UserControl x:Class="Crypton.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Crypton.App.ViewModels"
+             xmlns:svc="clr-namespace:Crypton.App.Services">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Alt menü -->
+        <Border Background="{StaticResource Bg1}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0">
+            <StackPanel Margin="0,16,0,0">
+                <TextBlock Text="AYARLAR" Foreground="{StaticResource TextDim}" FontSize="11" Margin="16,0,0,8"/>
+                <ListBox SelectedIndex="{Binding Section}">
+                    <ListBoxItem Content="Genel"/>
+                    <ListBoxItem Content="Ana parola"/>
+                    <ListBoxItem Content="Veriler"/>
+                </ListBox>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24" MaxWidth="760" HorizontalAlignment="Left">
+
+                <!-- Genel -->
+                <StackPanel Visibility="{Binding IsGeneral, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Style="{StaticResource H1}" Text="Genel"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="330"/><ColumnDefinition Width="160"/></Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="Hareketsizlikte kilitle (dakika, 1-240)" VerticalAlignment="Center"/>
+                        <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding InactivityMinutes}" Margin="0,4"/>
+                        <TextBlock Grid.Row="1" Text="Panoyu temizleme süresi (saniye)" VerticalAlignment="Center"/>
+                        <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding ClipboardSeconds}" Margin="0,4"/>
+                        <TextBlock Grid.Row="2" Text="Şifreyi gösterme süresi (saniye)" VerticalAlignment="Center"/>
+                        <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding RevealSeconds}" Margin="0,4"/>
+                        <TextBlock Grid.Row="3" Text="Pencere kapatılınca" VerticalAlignment="Center"/>
+                        <ComboBox Grid.Row="3" Grid.Column="1" ItemsSource="{x:Static vm:SettingsViewModel.CloseActions}" DisplayMemberPath="Value" SelectedValuePath="Key" SelectedValue="{Binding CloseAction}" Margin="0,4"/>
+                        <TextBlock Grid.Row="4" Text="Otomatik yedek aralığı (saat; 0 = her kayıtta)" VerticalAlignment="Center"/>
+                        <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding BackupHours}" Margin="0,4"/>
+                        <TextBlock Grid.Row="5" Text="Tutulacak otomatik yedek sayısı" VerticalAlignment="Center"/>
+                        <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding BackupKeep}" Margin="0,4"/>
+                    </Grid>
+                    <Button Style="{StaticResource AccentButton}" Content="Ayarları kaydet" Command="{Binding Save}" HorizontalAlignment="Left" Margin="0,14,0,0"/>
+                    <TextBlock Style="{StaticResource Hint}" Margin="0,16,0,0" Text="Kısayollar: Ctrl+L kilitle · Ctrl+F ara · Ctrl+N yeni kayıt. Windows kilitlenince, oturum kapanınca veya cihaz uyuyunca kasa otomatik kilitlenir."/>
+                </StackPanel>
+
+                <!-- Ana parola -->
+                <StackPanel Visibility="{Binding IsPassword, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Style="{StaticResource H1}" Text="Ana parolayı değiştir"/>
+                    <TextBlock Style="{StaticResource Hint}" Text="Yeni salt ve yeni rastgele veri anahtarı üretilir, Argon2id bu cihazda yeniden ölçülür. Değişiklikten önce otomatik yedek alınır. Eski yedekler ve önceden kopyalanmış kasa dosyaları ESKİ parolayla açılmaya devam eder."/>
+                    <TextBlock Style="{StaticResource Label}" Text="Mevcut ana parola *"/>
+                    <PasswordBox x:Name="CurPw" Width="340" HorizontalAlignment="Left"
+                                 svc:Shake.Trigger="{Binding CurPwField.Shake}" svc:Shake.HasError="{Binding CurPwField.HasError}"/>
+                    <TextBlock Style="{StaticResource FieldError}" Text="{Binding CurPwField.Error}" Visibility="{Binding CurPwField.HasError, Converter={StaticResource BoolToVis}}"/>
+                    <TextBlock Style="{StaticResource Label}" Text="Yeni ana parola * (en az 10 karakter)"/>
+                    <PasswordBox x:Name="NewPw" Width="340" HorizontalAlignment="Left"
+                                 svc:Shake.Trigger="{Binding NewPwField.Shake}" svc:Shake.HasError="{Binding NewPwField.HasError}"/>
+                    <TextBlock Style="{StaticResource FieldError}" Text="{Binding NewPwField.Error}" Visibility="{Binding NewPwField.HasError, Converter={StaticResource BoolToVis}}"/>
+                    <TextBlock Style="{StaticResource Label}" Text="Yeni ana parola (tekrar) *"/>
+                    <PasswordBox x:Name="NewPw2" Width="340" HorizontalAlignment="Left"
+                                 svc:Shake.Trigger="{Binding NewPw2Field.Shake}" svc:Shake.HasError="{Binding NewPw2Field.HasError}"/>
+                    <TextBlock Style="{StaticResource FieldError}" Text="{Binding NewPw2Field.Error}" Visibility="{Binding NewPw2Field.HasError, Converter={StaticResource BoolToVis}}"/>
+                    <Button Style="{StaticResource AccentButton}" Content="Ana parolayı değiştir" Click="ChangePw_Click" HorizontalAlignment="Left" Margin="0,14,0,0"
+                            IsEnabled="{Binding Busy, Converter={StaticResource InverseBool}}"/>
+                    <TextBlock Text="{Binding KdfInfo}" Style="{StaticResource Hint}" Margin="0,10,0,0"/>
+                </StackPanel>
+
+                <!-- Veriler -->
+                <StackPanel Visibility="{Binding IsData, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Style="{StaticResource H1}" Text="Veriler"/>
+                    <TextBlock Style="{StaticResource Label}" Text="Veri klasörü (kasa, yedekler, ayarlar, güvenlik günlüğü)"/>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Content="Aç" Command="{Binding OpenData}" Margin="6,0,0,0"/>
+                        <TextBox IsReadOnly="True" Text="{Binding DataPath, Mode=OneWay}"/>
+                    </DockPanel>
+                    <TextBlock Style="{StaticResource Hint}" Margin="0,10,0,0" Text="Kasa yalnızca bu bilgisayarda tutulur. Başka bir bilgisayara aktarmak için Yedekleme ekranından şifreli yedek alıp diğer bilgisayarda geri yükleyin."/>
+                </StackPanel>
+
+                <TextBlock Text="{Binding Status}" TextWrapping="Wrap" Margin="0,12,0,0">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="{StaticResource Accent}"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding StatusIsError}" Value="True"><Setter Property="Foreground" Value="{StaticResource Danger}"/></DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

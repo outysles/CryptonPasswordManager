@@ -1,0 +1,105 @@
+<UserControl x:Class="Crypton.App.Views.ImportView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Crypton.App.ViewModels"
+             xmlns:imp="clr-namespace:Crypton.Core.Import;assembly=Crypton.Core">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24" MaxWidth="900" HorizontalAlignment="Left">
+            <TextBlock Style="{StaticResource H1}" Text="İçe aktarma sihirbazı"/>
+            <Border Style="{StaticResource Panel}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource H2}" Margin="0" Text="Desteklenen biçimler"/>
+                    <TextBlock Style="{StaticResource Hint}" Text="✓ Bitwarden şifrelenmemiş JSON  ✓ Bitwarden CSV  ✓ KeePass 2 XML  ✓ KeePass CSV (sütun eşleme ile)"/>
+                    <TextBlock Style="{StaticResource Hint}" Text="✗ Desteklenmeyenler: şifreli Bitwarden JSON, KeePass .kdbx dosyaları, dosya ekleri, passkey'ler, Bitwarden kart/kimlik kayıtları, şifre geçmişi. Bunlar aktarılmaz ve önizlemede raporlanır."/>
+                    <TextBlock Style="{StaticResource Warn}" Text="⚠ Dışa aktarılan kaynak dosya şifrelerinizi AÇIK METİN olarak içerir. Uygulama bu dosyayı kopyalamaz ve silmez. İşiniz bitince dosyayı kendiniz silin; SSD'lerde silinen verinin kesin olarak yok edildiği garanti edilemez."/>
+                    <TextBlock Style="{StaticResource Hint}" Text="İçe aktarmadan önce kasanın şifreli bir yedeği otomatik olarak alınır. İşlem tek seferde ve atomik olarak kaydedilir; hata olursa mevcut kasa değişmez."/>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Style="{StaticResource H2}" Text="1. Biçim ve dosya"/>
+            <WrapPanel>
+                <RadioButton Content="Bitwarden JSON" Margin="0,4,16,4" IsChecked="{Binding Format, Converter={StaticResource EnumEquals}, ConverterParameter={x:Static imp:ImportFormat.BitwardenJson}}"/>
+                <RadioButton Content="Bitwarden CSV" Margin="0,4,16,4" IsChecked="{Binding Format, Converter={StaticResource EnumEquals}, ConverterParameter={x:Static imp:ImportFormat.BitwardenCsv}}"/>
+                <RadioButton Content="KeePass 2 XML" Margin="0,4,16,4" IsChecked="{Binding Format, Converter={StaticResource EnumEquals}, ConverterParameter={x:Static imp:ImportFormat.KeePassXml}}"/>
+                <RadioButton Content="KeePass CSV" Margin="0,4,16,4" IsChecked="{Binding Format, Converter={StaticResource EnumEquals}, ConverterParameter={x:Static imp:ImportFormat.KeePassCsv}}"/>
+            </WrapPanel>
+            <DockPanel Margin="0,6,0,0">
+                <Button DockPanel.Dock="Right" Content="Dosya seç…" Command="{Binding Browse}" Margin="6,0,0,0"/>
+                <TextBox IsReadOnly="True" Text="{Binding FilePath, Mode=OneWay, TargetNullValue='— dosya seçilmedi —'}"/>
+            </DockPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                <Button Style="{StaticResource AccentButton}" Content="Dosyayı oku ve önizle" Command="{Binding Analyze}"/>
+                <Button Content="Sıfırla" Command="{Binding Reset}"/>
+            </StackPanel>
+
+            <!-- KeePass CSV sütun eşleme -->
+            <StackPanel Visibility="{Binding ShowMapping, Converter={StaticResource BoolToVis}}">
+                <TextBlock Style="{StaticResource H2}" Text="2. Sütun eşleme (KeePass CSV)"/>
+                <TextBlock Style="{StaticResource Hint}" Text="Her CSV sütununun hangi alana aktarılacağını seçin. Örnek değerlerde şifre sütunları gizlenir."/>
+                <ItemsControl ItemsSource="{Binding Mappings}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type vm:MappingRow}">
+                            <Grid Margin="0,3">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="180"/><ColumnDefinition Width="240"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Header}" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                <ComboBox Grid.Column="1" ItemsSource="{x:Static vm:MappingRow.Targets}" DisplayMemberPath="Value" SelectedValuePath="Key" SelectedValue="{Binding Target}"/>
+                                <TextBlock Grid.Column="2" Text="{Binding Sample}" Foreground="{StaticResource TextDim}" Margin="10,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Button Content="Eşlemeyi uygula ve önizle" Command="{Binding ApplyMapping}" HorizontalAlignment="Left" Margin="0,8,0,0"/>
+            </StackPanel>
+
+            <!-- Önizleme -->
+            <StackPanel Visibility="{Binding HasPreview, Converter={StaticResource BoolToVis}}">
+                <TextBlock Style="{StaticResource H2}" Text="3. Önizleme (şifreler gösterilmez)"/>
+                <Border Style="{StaticResource Panel}">
+                    <StackPanel>
+                        <TextBlock>
+                            <Run Text="Dosyadaki kayıt: "/><Run Text="{Binding Preview.Total, Mode=OneWay}" FontWeight="Bold"/>
+                            <Run Text="   ·   Yeni eklenecek: "/><Run Text="{Binding Preview.NewEntries, Mode=OneWay}" FontWeight="Bold" Foreground="{StaticResource Accent}"/>
+                            <Run Text="   ·   Yinelenen: "/><Run Text="{Binding Preview.Duplicates.Count, Mode=OneWay}" FontWeight="Bold"/>
+                            <Run Text="   ·   Yeni klasör: "/><Run Text="{Binding Preview.NewFolders, Mode=OneWay}" FontWeight="Bold"/>
+                        </TextBlock>
+                        <TextBlock Style="{StaticResource Label}" Text="Uyarılar (aktarılmayan/dönüştürülen veriler)"/>
+                        <ItemsControl ItemsSource="{Binding Preview.Warnings}">
+                            <ItemsControl.ItemTemplate><DataTemplate><TextBlock Text="{Binding StringFormat='• {0}'}" Style="{StaticResource Warn}"/></DataTemplate></ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Style="{StaticResource Label}" Text="Hatalar (okunamayan kayıtlar; aktarılmayacak)"/>
+                        <ItemsControl ItemsSource="{Binding Preview.Errors}">
+                            <ItemsControl.ItemTemplate><DataTemplate><TextBlock Text="{Binding StringFormat='• {0}'}" Foreground="{StaticResource Danger}" TextWrapping="Wrap"/></DataTemplate></ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Style="{StaticResource Label}" Text="Yinelenen kayıtlar (aynı klasör + başlık + kullanıcı adı)"/>
+                        <DataGrid ItemsSource="{Binding Preview.Duplicates}" MaxHeight="220">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Başlık" Binding="{Binding Title}" Width="2*"/>
+                                <DataGridTextColumn Header="Kullanıcı adı" Binding="{Binding Username}" Width="2*"/>
+                                <DataGridTextColumn Header="Klasör" Binding="{Binding FolderPath}" Width="2*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Style="{StaticResource H2}" Text="4. Yinelenenler için"/>
+                <RadioButton Content="Atla (önerilen)" IsChecked="{Binding Mode, Converter={StaticResource EnumEquals}, ConverterParameter={x:Static imp:DuplicateMode.Skip}}"/>
+                <RadioButton Content="Ayrı kayıt olarak ekle" IsChecked="{Binding Mode, Converter={StaticResource EnumEquals}, ConverterParameter={x:Static imp:DuplicateMode.CreateSeparate}}"/>
+                <RadioButton Content="Mevcut kaydı güncelle (şifre, URL, not)" IsChecked="{Binding Mode, Converter={StaticResource EnumEquals}, ConverterParameter={x:Static imp:DuplicateMode.Update}}"/>
+                <CheckBox Content="Mevcut kayıtların içe aktarılan verilerle güncelleneceğini onaylıyorum" IsChecked="{Binding ConfirmUpdate}" Margin="22,2,0,0"
+                          Visibility="{Binding IsUpdateMode, Converter={StaticResource BoolToVis}}"/>
+                <Button Style="{StaticResource AccentButton}" Content="İçe aktar" Command="{Binding Import}" HorizontalAlignment="Left" Margin="0,12,0,0"/>
+            </StackPanel>
+
+            <TextBlock Text="{Binding Status}" TextWrapping="Wrap" Margin="0,14,0,0">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Foreground" Value="{StaticResource Accent}"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding StatusIsError}" Value="True"><Setter Property="Foreground" Value="{StaticResource Danger}"/></DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,25 @@
+<UserControl x:Class="Crypton.App.Views.UnlockView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:svc="clr-namespace:Crypton.App.Services">
+    <!-- Kilitli ekran: klasör adları ve kayıt başlıkları gösterilmez -->
+    <Grid>
+        <Border Style="{StaticResource Panel}" Width="420" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="28">
+            <StackPanel>
+                <Image Source="{StaticResource LogoImage}" Width="64" Height="64" HorizontalAlignment="Left" Margin="0,0,0,14"/>
+                <TextBlock Style="{StaticResource H1}" Text="Kasa kilitli"/>
+                <TextBlock Text="{Binding Reason}" Style="{StaticResource Hint}" Visibility="{Binding Reason, Converter={StaticResource NullToVis}}"/>
+                <TextBlock Style="{StaticResource Label}" Text="Ana parola"/>
+                <PasswordBox x:Name="Pw" KeyDown="Pw_KeyDown"
+                             svc:Shake.Trigger="{Binding PwField.Shake}" svc:Shake.HasError="{Binding PwField.HasError}"/>
+                <TextBlock Style="{StaticResource FieldError}" Text="{Binding PwField.Error}" Visibility="{Binding PwField.HasError, Converter={StaticResource BoolToVis}}"/>
+                <TextBlock Text="{Binding Error}" Foreground="{StaticResource Danger}" TextWrapping="Wrap" Margin="0,8,0,0"
+                           Visibility="{Binding Error, Converter={StaticResource NullToVis}}"/>
+                <TextBlock Text="Kasa açılıyor (anahtar türetiliyor)…" Style="{StaticResource Hint}"
+                           Visibility="{Binding Busy, Converter={StaticResource BoolToVis}}"/>
+                <Button Style="{StaticResource AccentButton}" Content="Kilidi aç" Click="Unlock_Click" Margin="0,14,0,0" HorizontalAlignment="Left"
+                        IsEnabled="{Binding Busy, Converter={StaticResource InverseBool}}"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>
