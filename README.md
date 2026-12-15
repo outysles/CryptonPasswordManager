@@ -1,47 +1,24 @@
-# CryptonPasswordManager
+# Crypton Password Manager
 
-Kişisel kullanım için Windows x64 şifre yöneticisi (C#, WPF, MVVM, .NET 10 LTS).
-Her bilgisayar kendi şifreli kasasını tutar; ağ bağlantısı, eşleştirme veya eşitleme yoktur.
-Kullanım, içe aktarma, yedekleme ve güvenlik sınırları: [docs/KULLANIM.md](docs/KULLANIM.md).
+> Yerel, çevrimdışı Windows şifre kasası — Argon2id + AES-256-GCM, eşitleme yok, telemetri yok.
 
-## Mimari
+![Crypton Password Manager](docs/hero.jpg)
 
-```
-src/Crypton.Core/              WPF'siz çekirdek (testlerle doğrulanır)
-  Crypto/KdfParameters.cs      Argon2id (NSec/libsodium), ölçümle parametre seçimi, sınırlar, SecretBuffer
-  Vault/VaultFile.cs           Sürümlü dosya biçimi, AES-256-GCM, AAD, atomik yazma
-  Vault/VaultSession.cs        Açık kasa, kayıt, ana parola değişikliği
-  Services/VaultService.cs     LocalVaultService (tek kayıt yolu, doğrulama, çöp kutusu, otomatik yedek)
-  Storage/                     Yollar, ayarlar, şifreli yedek/geri yükleme
-  Import/                      Bitwarden JSON/CSV, KeePass XML/CSV, CSV ayrıştırıcı, önizleme/yinelenen planlayıcı
-  Security/SecurityLog.cs      Döndürülen olay günlüğü, hız sınırlayıcı
-  Tools/PasswordTools.cs       Şifre üretici, zayıf/tekrar analizi, URL doğrulama, pano koruyucu
-src/CryptonPasswordManager/    WPF uygulaması (EXE)
-  Services/AppController.cs    Kasa yaşam döngüsü, kilitleme kuralları (Ctrl+L, hareketsizlik, Windows kilidi, uyku)
-  ViewModels/, Views/          MVVM ekranları; Theme/Theme.xaml
-tests/Crypton.Tests/           xUnit testleri (kasa, çöp kutusu, içe aktarma, pano, UI yardımcıları)
-tools/                         Geliştirme için UI otomasyon yardımcıları
-assets/                        logo.svg (vektörel kaynak), app.ico, make-icon.ps1
-```
+Her bilgisayar kendi şifreli kasasını tutar. Bitwarden / KeePass içe aktarma, çöp kutusu, otomatik yedek, pano koruması. WPF / MVVM / .NET 10 LTS, tek EXE.
 
-Tek dış bağımlılık: `NSec.Cryptography` 26.4.0 (libsodium 1.0.22 üzerinde Argon2id; etkin bakımda).
-AES-GCM .NET'in yerleşik API'sidir. Telemetri veya analiz aracı yoktur.
+## Öne çıkanlar
 
-## Derleme ve yayımlama
+- Argon2id (NSec/libsodium) + AES-256-GCM kasa
+- Kilitleme: Ctrl+L, hareketsizlik, Windows kilidi, uyku
+- İçe aktarma: Bitwarden JSON/CSV, KeePass XML/CSV
+- Şifre üretici, zayıf/tekrar analizi
+- Ağ yok, telemetri yok
 
-Gereken: .NET 10 SDK (yalnızca geliştirme makinesinde). Kullanıcı başına, yönetici yetkisiz kurulum:
-
-```powershell
-Invoke-WebRequest https://dot.net/v1/dotnet-install.ps1 -OutFile $env:TEMP\dotnet-install.ps1
-& $env:TEMP\dotnet-install.ps1 -Channel 10.0 -InstallDir "$env:LOCALAPPDATA\Microsoft\dotnet"
-$env:PATH = "$env:LOCALAPPDATA\Microsoft\dotnet;$env:PATH"
-```
-
-Test + tek EXE:
+## Hızlı başlangıç
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\build.ps1
+# → dist\CryptonPasswordManager.exe
 ```
 
-Çıktı: `dist/CryptonPasswordManager.exe` (+ `SHA256SUMS.txt`, `KULLANIM.md`).
-Geliştirme sırasında ayrı veri klasörü için `CRYPTON_DATA_DIR` ortam değişkeni kullanılabilir.
+Kullanım ve güvenlik sınırları: [docs/KULLANIM.md](docs/KULLANIM.md)
