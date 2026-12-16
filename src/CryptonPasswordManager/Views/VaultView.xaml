@@ -128,28 +128,60 @@
             <!-- Orta: arama ve kayıt listesi -->
             <DockPanel x:Name="ListPane" Grid.Column="2" Background="{StaticResource Bg0}">
                 <Grid DockPanel.Dock="Top" Margin="10,10,10,8">
-                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
                     <Button x:Name="FolderToggle" Content="&#xE700;" Click="FolderToggle_Click" Visibility="Collapsed" Style="{StaticResource IconOnlyButton}" Margin="0,0,6,0" ToolTip="Klasörler"/>
-                    <TextBox x:Name="Search" Grid.Column="1" Padding="17,7,8,7" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged, Delay=150}" ToolTip="Klasör ve kayıt ara (Ctrl+F)"/>
-                    <TextBlock Grid.Column="1" Text="&#xE721;" Style="{StaticResource Icon}" FontSize="12" Foreground="{StaticResource TextFaint}" Margin="11,0,0,0" IsHitTestVisible="False"/>
-                    <TextBlock Grid.Column="1" Text="Ara" Foreground="{StaticResource TextFaint}" IsHitTestVisible="False" Margin="35,0,0,0" VerticalAlignment="Center">
-                        <TextBlock.Style>
-                            <Style TargetType="TextBlock">
-                                <Setter Property="Visibility" Value="Collapsed"/>
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding Text, ElementName=Search}" Value="">
-                                        <Setter Property="Visibility" Value="Visible"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TextBlock.Style>
-                    </TextBlock>
-                    <Button Grid.Column="2" Style="{StaticResource AccentButton}" AutomationProperties.Name="Yeni kayıt" Command="{Binding NewEntry}" Margin="8,0,0,0" Padding="12,7" ToolTip="Yeni kayıt (Ctrl+N)">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="&#xE710;" Style="{StaticResource Icon}" FontSize="11" Margin="0,0,6,0"/>
-                            <TextBlock Text="Kayıt"/>
-                        </StackPanel>
-                    </Button>
+                    <Grid Grid.Column="1" Width="240">
+                        <TextBox x:Name="Search" Padding="28,7,34,7" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged, Delay=150}" ToolTip="Klasör ve kayıt ara (Ctrl+F)"/>
+                        <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" FontSize="12" Foreground="{StaticResource TextFaint}" Margin="10,0,0,0" IsHitTestVisible="False" VerticalAlignment="Center"/>
+                        <TextBlock Text="Ara" Foreground="{StaticResource TextFaint}" IsHitTestVisible="False" Margin="30,0,0,0" VerticalAlignment="Center">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Text, ElementName=Search}" Value="">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <Button HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,6,0"
+                                Width="26" Height="26" Padding="0" Cursor="Hand"
+                                Background="Transparent" BorderBrush="{StaticResource Accent}" BorderThickness="1"
+                                AutomationProperties.Name="Yeni kayıt" Command="{Binding NewEntry}" ToolTip="Yeni kayıt (Ctrl+N)">
+                            <Grid Width="16" Height="14">
+                                <TextBlock Text="&#xE8F4;" FontFamily="{StaticResource Icons}" FontSize="13"
+                                           Foreground="{StaticResource TextDim}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-1,0,0,0"/>
+                                <Border Width="11" Height="11" CornerRadius="6" Background="Transparent"
+                                        BorderBrush="{StaticResource Accent}" BorderThickness="1"
+                                        HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-1,0">
+                                    <TextBlock Text="&#xE710;" FontFamily="{StaticResource Icons}" FontSize="7"
+                                               Foreground="{StaticResource TextDim}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,-1"/>
+                                </Border>
+                            </Grid>
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="bd" Background="{TemplateBinding Background}"
+                                            BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                                            CornerRadius="5" SnapsToDevicePixels="True">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="bd" Property="Background" Value="{StaticResource AccentSoft}"/>
+                                        </Trigger>
+                                        <Trigger Property="IsPressed" Value="True">
+                                            <Setter TargetName="bd" Property="Background" Value="{StaticResource AccentSoft}"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                    </Grid>
                 </Grid>
                 <ListBox x:Name="EntryList" ItemsSource="{Binding Entries}" SelectedItem="{Binding SelectedEntry}" SelectionChanged="EntryList_SelectionChanged"
                          PreviewMouseLeftButtonDown="EntryList_PreviewMouseLeftButtonDown" PreviewMouseMove="EntryList_PreviewMouseMove"
