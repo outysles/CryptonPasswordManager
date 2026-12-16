@@ -45,7 +45,6 @@
                         <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding BackupKeep}" Margin="0,4"/>
                     </Grid>
                     <Button Style="{StaticResource AccentButton}" Content="Ayarları kaydet" Command="{Binding Save}" HorizontalAlignment="Left" Margin="0,14,0,0"/>
-                    <TextBlock Style="{StaticResource Hint}" Margin="0,16,0,0" Text="Kısayollar: Ctrl+L kilitle · Ctrl+F ara · Ctrl+N yeni kayıt. Windows kilitlenince, oturum kapanınca veya cihaz uyuyunca kasa otomatik kilitlenir."/>
                 </StackPanel>
 
                 <!-- Ana parola -->
@@ -65,7 +64,6 @@
                     <TextBlock Style="{StaticResource FieldError}" Text="{Binding NewPw2Field.Error}" Visibility="{Binding NewPw2Field.HasError, Converter={StaticResource BoolToVis}}"/>
                     <Button Style="{StaticResource AccentButton}" Content="Ana parolayı değiştir" Click="ChangePw_Click" HorizontalAlignment="Left" Margin="0,14,0,0"
                             IsEnabled="{Binding Busy, Converter={StaticResource InverseBool}}"/>
-                    <TextBlock Text="{Binding KdfInfo}" Style="{StaticResource Hint}" Margin="0,10,0,0"/>
                 </StackPanel>
 
                 <!-- Veriler -->

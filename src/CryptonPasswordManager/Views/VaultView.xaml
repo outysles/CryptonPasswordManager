@@ -150,19 +150,11 @@
                             </TextBlock.Style>
                         </TextBlock>
                         <Button HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,6,0"
-                                Width="26" Height="26" Padding="0" Cursor="Hand"
-                                Background="Transparent" BorderBrush="{StaticResource Accent}" BorderThickness="1"
+                                Width="24" Height="24" Padding="0" Cursor="Hand"
+                                FontFamily="{StaticResource Icons}" FontSize="12" Content="&#xE710;"
+                                Foreground="{StaticResource TextDim}" Background="Transparent"
+                                BorderBrush="{StaticResource Accent}" BorderThickness="1"
                                 AutomationProperties.Name="Yeni kayıt" Command="{Binding NewEntry}" ToolTip="Yeni kayıt (Ctrl+N)">
-                            <Grid Width="16" Height="14">
-                                <TextBlock Text="&#xE8F4;" FontFamily="{StaticResource Icons}" FontSize="13"
-                                           Foreground="{StaticResource TextDim}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-1,0,0,0"/>
-                                <Border Width="11" Height="11" CornerRadius="6" Background="Transparent"
-                                        BorderBrush="{StaticResource Accent}" BorderThickness="1"
-                                        HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-1,0">
-                                    <TextBlock Text="&#xE710;" FontFamily="{StaticResource Icons}" FontSize="7"
-                                               Foreground="{StaticResource TextDim}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,-1"/>
-                                </Border>
-                            </Grid>
                             <Button.Template>
                                 <ControlTemplate TargetType="Button">
                                     <Border x:Name="bd" Background="{TemplateBinding Background}"
@@ -173,9 +165,11 @@
                                     <ControlTemplate.Triggers>
                                         <Trigger Property="IsMouseOver" Value="True">
                                             <Setter TargetName="bd" Property="Background" Value="{StaticResource AccentSoft}"/>
+                                            <Setter Property="Foreground" Value="{StaticResource Accent}"/>
                                         </Trigger>
                                         <Trigger Property="IsPressed" Value="True">
                                             <Setter TargetName="bd" Property="Background" Value="{StaticResource AccentSoft}"/>
+                                            <Setter Property="Foreground" Value="{StaticResource Accent}"/>
                                         </Trigger>
                                     </ControlTemplate.Triggers>
                                 </ControlTemplate>
