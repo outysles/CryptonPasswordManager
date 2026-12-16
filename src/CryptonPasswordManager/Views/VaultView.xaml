@@ -130,12 +130,12 @@
                 <Grid DockPanel.Dock="Top" Margin="10,10,10,8">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <Button x:Name="FolderToggle" Content="&#xE700;" Click="FolderToggle_Click" Visibility="Collapsed" Style="{StaticResource IconOnlyButton}" Margin="0,0,6,0" ToolTip="Klasörler"/>
-                    <Grid Grid.Column="1" Width="240">
-                        <TextBox x:Name="Search" Padding="28,7,34,7" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged, Delay=150}" ToolTip="Klasör ve kayıt ara (Ctrl+F)"/>
+                    <Grid Grid.Column="1" Margin="0,0,8,0">
+                        <TextBox x:Name="Search" Padding="28,7,10,7" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged, Delay=150}" ToolTip="Klasör ve kayıt ara (Ctrl+F)"/>
                         <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" FontSize="12" Foreground="{StaticResource TextFaint}" Margin="10,0,0,0" IsHitTestVisible="False" VerticalAlignment="Center"/>
                         <TextBlock Text="Ara" Foreground="{StaticResource TextFaint}" IsHitTestVisible="False" Margin="30,0,0,0" VerticalAlignment="Center">
                             <TextBlock.Style>
@@ -149,12 +149,13 @@
                                 </Style>
                             </TextBlock.Style>
                         </TextBlock>
-                        <Button HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,6,0"
-                                Width="24" Height="24" Padding="0" Cursor="Hand"
-                                FontFamily="{StaticResource Icons}" FontSize="12" Content="&#xE710;"
-                                Foreground="{StaticResource TextDim}" Background="Transparent"
-                                BorderBrush="{StaticResource Accent}" BorderThickness="1"
-                                AutomationProperties.Name="Yeni kayıt" Command="{Binding NewEntry}" ToolTip="Yeni kayıt (Ctrl+N)">
+                    </Grid>
+                    <Button Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center"
+                            Width="24" Height="24" Padding="0" Cursor="Hand"
+                            FontFamily="{StaticResource Icons}" FontSize="12" Content="&#xE710;"
+                            Foreground="{StaticResource TextDim}" Background="Transparent"
+                            BorderBrush="{StaticResource Accent}" BorderThickness="1"
+                            AutomationProperties.Name="Yeni kayıt" Command="{Binding NewEntry}" ToolTip="Yeni kayıt (Ctrl+N)">
                             <Button.Template>
                                 <ControlTemplate TargetType="Button">
                                     <Border x:Name="bd" Background="{TemplateBinding Background}"
@@ -174,8 +175,7 @@
                                     </ControlTemplate.Triggers>
                                 </ControlTemplate>
                             </Button.Template>
-                        </Button>
-                    </Grid>
+                    </Button>
                 </Grid>
                 <ListBox x:Name="EntryList" ItemsSource="{Binding Entries}" SelectedItem="{Binding SelectedEntry}" SelectionChanged="EntryList_SelectionChanged"
                          PreviewMouseLeftButtonDown="EntryList_PreviewMouseLeftButtonDown" PreviewMouseMove="EntryList_PreviewMouseMove"
